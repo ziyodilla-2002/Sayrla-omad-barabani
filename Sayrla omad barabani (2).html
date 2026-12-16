@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayrla omad barabani</title>
+<meta name="claude:search" content="Sayrla omad barabani: an Uzbek prize wheel with 18 prizes including cash amounts, free playground tickets, pizza, drinks and books. Press the button to spin; a fortune wheel or raffle spinner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;background:#0f3d3a;color:#fff6e5;font-family:Unbounded,system-ui,sans-serif;text-align:center}
+main{max-width:560px;margin:0 auto;padding:20px 14px 32px}
+h1{font-size:clamp(20px,6vw,30px);margin:0 0 18px}
+.stage{position:relative}
+.hero{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:8px;font-family:Unbounded,system-ui,sans-serif}
+canvas{display:block;width:100%;border-radius:50%;transition:transform 6s cubic-bezier(.12,.7,.08,1)}
+.pin{position:absolute;top:-8px;left:50%;margin-left:-16px;border:16px solid transparent;border-top:34px solid #fff6e5;border-bottom:0;filter:drop-shadow(0 3px 3px #0008);z-index:2}
+button{font:800 18px Unbounded,system-ui,sans-serif;background:#ffb347;color:#0f3d3a;border:0;border-radius:40px;padding:16px 40px;margin-top:22px;cursor:pointer}
+button:disabled{opacity:.5}
+button:focus-visible{outline:3px solid #fff}
+#res{min-height:64px;margin:18px 0 8px;font-size:22px;font-weight:800;color:#ffb347}
+label{font:14px system-ui,sans-serif;display:block}
+dialog{box-sizing:border-box;width:min(90vw,400px);padding:28px 20px;background:#ead7ae;color:#3b2a1a;border:10px double #6b4a23;border-radius:6px;text-align:center}
+dialog::backdrop{background:#000b}
+dialog h2{margin:8px 0;font-size:24px}
+dialog p{margin:8px 0;font:italic 18px Georgia,serif}
+#prize{margin:18px 0;padding:16px 0;border-top:2px solid #6b4a23;border-bottom:2px solid #6b4a23;font-size:26px;font-weight:800;color:#8a3308}
+@media (prefers-reduced-motion:reduce){canvas{transition-duration:.3s}}
+</style>
+</head>
+<body>
+<main>
+<svg class="hero" viewBox="0 0 560 280" role="img" aria-label="Tog‘lar, lokomotiv, avtobus, mashina va bolalar">
+<rect width="560" height="280" fill="#ead7ae"/><circle cx="470" cy="88" r="32" fill="#d98a3d"/>
+<path d="M0 180L90 80L160 150L260 60L370 170L450 110L560 175V280H0Z" fill="#a88b62"/><path d="M63 110L90 80L115 105L98 101L88 112L78 102ZM230 87L260 60L290 89L272 85L260 98L248 84Z" fill="#fff6e5"/>
+<path d="M0 190Q150 140 300 185T560 170V280H0Z" fill="#7a6a45"/><rect y="238" width="560" height="42" fill="#5a4630"/><path d="M0 196H560" stroke="#3b2a1a" stroke-width="4"/>
+<g fill="#3b2a1a"><path d="M40 148h50v36H40zM96 148h50v36H96zM152 122h44v62h-44zM196 142h70v42h-70zM266 166l18 20h-18zM244 122h18l-3 10v12h-12v-12z"/><rect x="146" y="115" width="56" height="9"/><circle cx="254" cy="108" r="9" opacity=".4"/><circle cx="234" cy="96" r="12" opacity=".3"/><circle cx="52" cy="187" r="9"/><circle cx="79" cy="187" r="9"/><circle cx="108" cy="187" r="9"/><circle cx="135" cy="187" r="9"/><circle cx="173" cy="184" r="13"/><circle cx="215" cy="185" r="11"/><circle cx="247" cy="185" r="11"/></g>
+<path d="M48 156h14v11H48zM68 156h14v11H68zM104 156h14v11h-14zM124 156h14v11h-14zM162 132h24v18h-24z" fill="#ead7ae"/>
+<rect x="330" y="208" width="110" height="46" rx="10" fill="#a4471f"/><path d="M340 217h18v15h-18zM364 217h18v15h-18zM388 217h18v15h-18zM412 217h18v15h-18z" fill="#fff6e5"/><path d="M455 254v-16h16l10-16h34l14 16h16v16z" fill="#2f5d55"/><g fill="#24180d"><circle cx="352" cy="256" r="11"/><circle cx="418" cy="256" r="11"/><circle cx="476" cy="256" r="10"/><circle cx="526" cy="256" r="10"/></g>
+<g stroke="#fff6e5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M50 232v18l-9 17M50 250l9 17M34 224l16 14l16-14M110 236v16l-8 15M110 252l8 15M96 246l14-6l14-16M170 232v18l-9 17M170 250l9 17M154 222l16 16l16 2"/></g><g fill="#fff6e5"><circle cx="50" cy="222" r="9"/><circle cx="110" cy="226" r="9"/><circle cx="170" cy="222" r="9"/></g>
+<text x="24" y="44" font-size="34" font-weight="800" fill="#3b2a1a">Sayrla.uz</text><text x="24" y="68" font-size="14" font-weight="600" fill="#3b2a1a">Har yo‘l — yangi quvonch</text>
+<rect x="6" y="6" width="548" height="268" fill="none" stroke="#3b2a1a" stroke-width="3"/>
+</svg>
+<h1>Omad barabani</h1>
+<div class="stage"><div class="pin"></div><canvas id="w" width="1000" height="1000" role="img" aria-label="Sovrinlar barabani"></canvas></div>
+<button id="go">Aylantirish</button>
+<div id="res" aria-live="polite"></div>
+<label><input type="checkbox" id="rm"> Chiqqan sovrin barabandan olib tashlansin</label>
+<dialog id="win"><div style="font-size:56px" aria-hidden="true">🎁</div><h2>Tabriklaymiz!</h2><p>Siz yutib oldingiz:</p><div id="prize"></div><p>Sayrla.uz jamoasidan samimiy salom va tilaklar bilan!</p><form method="dialog"><button>Yopish</button></form></dialog>
+</main>
+<script>
+const ALL=["1 000 000 so‘m","10 ta kitob","10 ta pizza","100 000 so‘m","1 blok Kola 1,5 L","500 000 so‘m","5 bolaga bepul chipta","200 000 so‘m","3 ta pizza","700 000 so‘m","5 ta kitob","1 blok Fanta 1,5 L (6 ta)","300 000 so‘m","6 ta pizza","900 000 so‘m","400 000 so‘m","800 000 so‘m","600 000 so‘m"];
+const COL=["#b83b0a","#fff6e5","#1d6f68","#ffb347"];
+let list=ALL.slice(),rot=0,pick=0,busy=false;
+const c=document.getElementById("w"),x=c.getContext("2d"),go=document.getElementById("go"),res=document.getElementById("res"),rm=document.getElementById("rm");
+function draw(){
+  const n=list.length,a=2*Math.PI/n;
+  x.clearRect(0,0,1000,1000);
+  list.forEach((t,i)=>{
+    let k=i%4;if(n>1&&i===n-1&&k===0)k=2;
+    x.beginPath();x.moveTo(500,500);x.arc(500,500,498,i*a-Math.PI/2,(i+1)*a-Math.PI/2);x.fillStyle=COL[k];x.fill();
+    x.save();x.translate(500,500);x.rotate((i+.5)*a-Math.PI/2);
+    x.fillStyle=k===1||k===3?"#0f3d3a":"#fff";x.textAlign="right";x.textBaseline="middle";
+    x.font="600 30px Unbounded,system-ui,sans-serif";x.fillText(t,470,0,350);x.restore();
+  });
+  x.beginPath();x.arc(500,500,90,0,7);x.fillStyle="#0f3d3a";x.fill();x.lineWidth=12;x.strokeStyle="#ffb347";x.stroke();
+}
+function rand(n){const u=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(u)}while(u[0]>=lim);return u[0]%n}
+let removed=null;
+go.onclick=()=>{
+  if(busy)return;
+  if(removed!==null){list.splice(removed,1);removed=null;if(!list.length)list=ALL.slice();c.style.transition="none";rot=0;c.style.transform="rotate(0deg)";draw();c.offsetWidth;c.style.transition=""}
+  busy=true;go.disabled=true;res.textContent="";
+  pick=rand(list.length);
+  const a=360/list.length,target=(360-(pick+.5)*a+(Math.random()-.5)*a*.7+360)%360;
+  rot+=360*6+((target-rot%360)+360)%360;
+  c.style.transform=`rotate(${rot}deg)`;
+};
+c.addEventListener("transitionend",()=>{
+  busy=false;go.disabled=false;
+  res.textContent="Tabriklaymiz! "+list[pick];
+  document.getElementById("prize").textContent=list[pick];
+  document.getElementById("win").showModal();
+  if(rm.checked)removed=pick;
+});
+draw();document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
